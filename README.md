@@ -11,6 +11,7 @@ A multi-vendor local grocery marketplace built with the MERN stack.
 
 ### API
 
+Health check: http://localhost:5000/health
 ```bash
 cd server && npm install && npm run dev
 ```
