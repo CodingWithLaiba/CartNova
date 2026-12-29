@@ -166,3 +166,62 @@ Order items are embedded inside the order document. They contain purchase snapsh
 ## 6. Status
 
 This is the initial data-model draft for CartNova. The collection fields and relationships will be reviewed before implementation and may be refined as the project develops.
+## 7. Actors and collections
+
+CartNova has two main actors: vendors and customers. Each actor has different permissions for reading and writing data. These permissions protect customer information and prevent vendors from accessing other vendors' data.
+
+### Vendor (role: vendor)
+
+A vendor registers in the `users` collection with the role `vendor`. Each vendor creates exactly one store document in the `stores` collection, linked through `userId`.
+
+The vendor can create and manage products in the `products` collection. Each product must have a `storeId` pointing to the vendor's own store. Vendors can only read and manage products belonging to their own store.
+
+Vendors can read orders where `storeId` matches their own store. They must never access orders belonging to other vendors. They can also update the order status for their own store's orders.
+
+### Customer (role: customer)
+
+A customer registers in the `users` collection with the role `customer`.
+
+Customers can browse published products from all stores through the public catalogue. They can view public store information but cannot create or modify products or stores.
+
+Customers can create and manage their own cart items in the `cartitems` collection. Each cart item is linked to their `userId`. A single cart can contain products from multiple vendors.
+
+During checkout, CartNova groups cart items by `storeId` and creates one separate order document for each distinct store. Customers can only read their own cart items and orders.
+
+### Actor × collection permissions
+
+| Collection | Vendor read | Vendor write | Customer read | Customer write |
+|---|---|---|---|---|
+| users | Own account | Own registration/account | Own account | Own registration/account |
+| profiles | Own profile | Own profile | Own profile | Own profile |
+| stores | Own store | Create one and manage own store | Public information | No |
+| products | Own store's products | Own store's product CRUD | Published products | No |
+| cartitems | No | No | Own cart items | Own cart items |
+| orders | Own store's orders | Update own order status | Own orders | Create through checkout |
+
+## 8. Seed Data Preview
+
+The seed script will create enough data to test vendor isolation, customer cart ownership, and the public product catalogue.
+
+| Entity | Count | Purpose |
+|---|---:|---|
+| Vendor users | 2 | Test vendor isolation |
+| Customer users | 2 | Test customer cart ownership |
+| Stores | 2 | One store per vendor |
+| Products | 5–10 per store | Test catalogue and cart functionality |
+
+Each vendor will own one store, and each store will contain its own products. This will help verify that vendors can access only their own data.
+
+## 9. Isolation Tests to Implement
+
+The following authorization checks will be implemented in Chapter 8:
+
+- [ ] Vendor cannot PATCH another vendor's product.
+- [ ] Vendor cannot PATCH another vendor's store.
+- [ ] Customer cannot GET another customer's cart.
+
+These checks will verify that users can only access or modify resources they are authorized to use.
+
+## 10. Updated Status
+
+The initial data model and actor permissions are documented. The collection fields, relationships, and access rules will be reviewed before implementation and may be refined as the project develops.
