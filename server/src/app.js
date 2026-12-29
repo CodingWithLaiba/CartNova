@@ -19,6 +19,13 @@ app.get("/health", (req, res) => {
     status: "ok",
   });
 });
+// Version route
+app.get("/version", (req, res) => {
+  res.status(200).json({
+    version: "1.0.0",
+    name: "CartNova API",
+  });
+});
 
 // Handle unknown routes
 app.use((req, res) => {

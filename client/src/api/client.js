@@ -19,4 +19,7 @@ export async function apiGet(path) {
 export function getHealth() {
   return apiGet("/health");
 }
+export function getVersion() {
+  return apiGet("/version");
+}
 console.log("API URL:", BASE_URL);
