@@ -61,7 +61,21 @@ cd server && npm install && npm run dev
 ```bash
 cd client && npm install && npm run dev
 ```
+## Environment Setup
 
+### Server
+
+Copy `server/.env.example` to `server/.env`.
+
+Configure the MongoDB connection string in `server/.env`.
+
+### Client
+
+Copy `client/.env.example` to `client/.env`.
+
+Set `VITE_API_URL=http://localhost:5000`.
+
+Server secrets are stored locally and must never be committed to GitHub. The client only uses the public API URL.
 ## Author
 
 Laiba - Course Project
